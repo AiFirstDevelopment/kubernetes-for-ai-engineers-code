@@ -22,6 +22,68 @@ The chatbot answers questions about the staff handbook of a bike-rental shop, si
 
 Written and tested on a Mac with Apple silicon.
 
+## Run it yourself
+
+From a clean clone to the chatbot answering in the cluster, about five minutes:
+
+```
+git clone https://github.com/AiFirstDevelopment/kubernetes-for-ai-engineers-code.git
+cd kubernetes-for-ai-engineers-code
+```
+
+Create `.env` with your key (above). Build the image, create the cluster and put the image on its nodes:
+
+```
+docker build -t rag:0.1 .
+kind create cluster --config kind.yaml
+kind load docker-image rag:0.1 --name rag
+```
+
+The namespace, the settings and the key:
+
+```
+kubectl apply -f k8s/namespace.yaml
+kubectl config set-context --current --namespace=rag
+kubectl apply -f k8s/config.yaml
+kubectl create secret generic chatbot-secret --from-env-file=.env
+```
+
+Qdrant, then the Job that fills it:
+
+```
+kubectl apply -f k8s/qdrant.yaml
+kubectl rollout status statefulset/qdrant
+kubectl apply -f k8s/ingest-job.yaml
+kubectl wait --for=condition=complete job/ingest
+```
+
+The chatbot, its Service, metrics-server and the autoscaler:
+
+```
+kubectl apply -f k8s/metrics-server.yaml
+kubectl apply -f k8s/chatbot.yaml -f k8s/chatbot-service.yaml -f k8s/chatbot-hpa.yaml
+kubectl rollout status deployment/chatbot
+```
+
+Ask:
+
+```
+./ask.sh "How many days does a customer have to return a bike for a refund?"
+```
+
+```
+A customer has 4 days from the day of pickup to return a bike for a full refund of the rental fee.
+source: refunds.md
+version: 0.1
+```
+
+Delete the cluster, with everything in it, and the images:
+
+```
+kind delete cluster --name rag
+docker image rm rag:0.1
+```
+
 ## One chapter at a time
 
 Each chapter of the book has a git tag; `git checkout ch03` gives that chapter's working state. What every command
@@ -31,13 +93,6 @@ Claude is in [runs/ledger.json](runs/ledger.json).
 `uv run pytest` runs the tests. They call no model, download nothing and need no Qdrant server.
 
 ## Chapter 1: the chatbot and its image
-
-Get the code:
-
-```
-git clone https://github.com/AiFirstDevelopment/kubernetes-for-ai-engineers-code.git
-cd kubernetes-for-ai-engineers-code
-```
 
 Start Qdrant, download the embedding model (64 MB, once) and ingest the six files:
 
@@ -214,3 +269,13 @@ Go back to 0.1:
 kubectl rollout undo deployment/chatbot
 kubectl rollout status deployment/chatbot
 ```
+
+## Chapter 9: run it yourself
+
+The commands under "Run it yourself" above, in order, from a clean clone; then:
+
+```
+kind delete cluster --name rag
+```
+
+`runs/ch09-*.txt` is that run, from the image build to the deleted cluster.
