@@ -1,0 +1,10 @@
+$ kubectl apply -f k8s/ingest-job.yaml
+job.batch/ingest created
+$ kubectl wait --for=condition=complete job/ingest
+job.batch/ingest condition met
+$ kubectl logs job/ingest
+18 chunks from 6 files in collection handbook at http://qdrant:6333
+$ kubectl get jobs
+NAME     STATUS     COMPLETIONS   DURATION   AGE
+ingest   Complete   1/1           4s         6s
+$

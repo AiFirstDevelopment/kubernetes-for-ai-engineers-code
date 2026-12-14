@@ -25,7 +25,15 @@
       "output_tokens": 80,
       "cost_usd": 7e-05,
       "note": "estimated: the container was removed with its log"
+    },
+    {
+      "run": "ch06-ask",
+      "calls": 2,
+      "input_tokens": 608,
+      "output_tokens": 161,
+      "cost_usd": 0.000141,
+      "note": "from the chatbot's log: the screens ch06-ask and ch06-delete-pod"
     }
   ],
-  "total_usd": 0.00084
+  "total_usd": 0.000981
 }

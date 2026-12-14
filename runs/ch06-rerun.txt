@@ -1,0 +1,9 @@
+$ kubectl delete job ingest
+job.batch "ingest" deleted from rag namespace
+$ kubectl apply -f k8s/ingest-job.yaml
+job.batch/ingest created
+$ kubectl wait --for=condition=complete job/ingest
+job.batch/ingest condition met
+$ kubectl logs job/ingest
+18 chunks from 6 files in collection handbook at http://qdrant:6333
+$

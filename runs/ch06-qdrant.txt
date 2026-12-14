@@ -1,0 +1,12 @@
+$ kubectl apply -f k8s/qdrant.yaml
+service/qdrant created
+statefulset.apps/qdrant created
+$ kubectl rollout status statefulset/qdrant
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+$ kubectl get pods
+NAME                      READY   STATUS    RESTARTS   AGE
+chatbot-c8b8784c5-8mwz4   1/1     Running   0          9m27s
+chatbot-c8b8784c5-kk2px   1/1     Running   0          9m26s
+qdrant-0                  1/1     Running   0          11s
+$

@@ -128,3 +128,28 @@ curl localhost:8080/healthz
 ```
 
 `{"status":"ok"}` comes back through port 8080 of the laptop, which `kind.yaml` maps to the Service's port on a node.
+
+## Chapter 6: the vector database, its disk and ingestion
+
+Run Qdrant in the cluster, with a disk of its own, and wait for it:
+
+```
+kubectl apply -f k8s/qdrant.yaml
+kubectl rollout status statefulset/qdrant
+```
+
+Fill it: a Job runs `ingest.py` from the chatbot's image, once.
+
+```
+kubectl apply -f k8s/ingest-job.yaml
+kubectl wait --for=condition=complete job/ingest
+kubectl logs job/ingest
+```
+
+Ask the chatbot in the cluster:
+
+```
+./ask.sh "How many days does a customer have to return a bike for a refund?"
+```
+
+To ingest again, delete the Job and apply it again: `kubectl delete job ingest`.

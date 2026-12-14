@@ -1,0 +1,7 @@
+$ kubectl get storageclass -o custom-columns=NAME:.metadata.name,PROVISIONER:.provisioner,RECLAIMPOLICY:.reclaimPolicy,VOLUMEBINDINGMODE:.volumeBindingMode
+NAME       PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE
+standard   rancher.io/local-path   Delete          WaitForFirstConsumer
+$ kubectl get pvc -o custom-columns=NAME:.metadata.name,STATUS:.status.phase,CAPACITY:.status.capacity.storage,ACCESS:.spec.accessModes,STORAGECLASS:.spec.storageClassName
+NAME               STATUS   CAPACITY   ACCESS            STORAGECLASS
+storage-qdrant-0   Bound    1Gi        [ReadWriteOnce]   standard
+$

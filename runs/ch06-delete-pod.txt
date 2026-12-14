@@ -1,0 +1,15 @@
+$ kubectl delete pod qdrant-0
+pod "qdrant-0" deleted from rag namespace
+$ kubectl rollout status statefulset/qdrant
+partitioned roll out complete: 1 new pods have been updated...
+$ kubectl get pods
+NAME                      READY   STATUS      RESTARTS   AGE
+chatbot-c8b8784c5-8mwz4   1/1     Running     0          10m
+chatbot-c8b8784c5-kk2px   1/1     Running     0          10m
+ingest-57sfv              0/1     Completed   0          11s
+qdrant-0                  1/1     Running     0          1s
+$ ./ask.sh "How many days does a customer have to return a bike for a refund?"
+A customer has 4 days from the day of pickup to return a bike for a full refund of the rental fee.
+source: refunds.md
+version: 0.1
+$

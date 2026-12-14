@@ -1,0 +1,16 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ingest
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: ingest
+          image: rag:0.1
+          command: ["python", "ingest.py"]
+          envFrom:
+            - configMapRef:
+                name: chatbot-config
