@@ -73,7 +73,23 @@
       "output_tokens": 80,
       "cost_usd": 7e-05,
       "note": "estimated: the container was removed with its log; the chapter 1 retake on port 6333"
+    },
+    {
+      "run": "retake-check",
+      "calls": 1,
+      "input_tokens": 304,
+      "output_tokens": 82,
+      "cost_usd": 7.1e-05,
+      "note": "from the chatbot's log; a check before the 80-column retakes of the wide screens"
+    },
+    {
+      "run": "ch00-ask-v2",
+      "calls": 1,
+      "input_tokens": 304,
+      "output_tokens": 77,
+      "cost_usd": 6.9e-05,
+      "note": "from the chatbot's log; the Nutshell's screens retaken at 80 columns from one cluster"
     }
   ],
-  "total_usd": 0.001476
+  "total_usd": 0.001616
 }
