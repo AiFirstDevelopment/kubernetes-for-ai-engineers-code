@@ -89,7 +89,15 @@
       "output_tokens": 77,
       "cost_usd": 6.9e-05,
       "note": "from the chatbot's log; the Nutshell's screens retaken at 80 columns from one cluster"
+    },
+    {
+      "run": "ch00-ask-v3",
+      "calls": 1,
+      "input_tokens": 304,
+      "output_tokens": 88,
+      "cost_usd": 7.4e-05,
+      "note": "from the chatbot's log; the Nutshell's screens retaken with the PHASE column"
     }
   ],
-  "total_usd": 0.001616
+  "total_usd": 0.00169
 }
