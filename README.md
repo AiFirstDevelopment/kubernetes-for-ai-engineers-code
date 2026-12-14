@@ -1,0 +1,69 @@
+# Kubernetes for AI Engineers: the code
+
+The code for the book *Kubernetes for AI Engineers*: a small RAG chatbot, its image, and every Kubernetes manifest
+that deploys it, with its vector database and its ingestion, on a cluster that runs on your own machine. The cluster
+is free: no cloud account and no card.
+
+The chatbot answers questions about the staff handbook of a bike-rental shop, six short files in [docs/](docs/).
+`ingest.py` embeds them into Qdrant; `app.py` finds the passages nearest to a question and has Claude answer from them.
+
+## What you need
+
+- A Mac with [Docker Desktop](https://docs.docker.com/desktop/setup/install/mac-install/) installed and running
+  (`brew install --cask docker-desktop`).
+- `kind`, `kubectl` and `uv`:
+
+  ```
+  brew install kind kubectl uv
+  ```
+
+- An Anthropic API key, in a file named `.env` in this folder, one line: `ANTHROPIC_API_KEY=` and then your key. Git
+  ignores the file. Each question costs about $0.0001.
+
+Written and tested on a Mac with Apple silicon.
+
+## One chapter at a time
+
+Each chapter of the book has a git tag; `git checkout ch03` gives that chapter's working state. What every command
+printed when the book was written is in [runs/](runs/), one file per screen in the book, and the cost of the calls to
+Claude is in [runs/ledger.json](runs/ledger.json).
+
+`uv run pytest` runs the tests. They call no model, download nothing and need no Qdrant server.
+
+## Chapter 1: the chatbot and its image
+
+Get the code:
+
+```
+git clone https://github.com/AiFirstDevelopment/kubernetes-for-ai-engineers-code.git
+cd kubernetes-for-ai-engineers-code
+```
+
+Start Qdrant, download the embedding model (64 MB, once) and ingest the six files:
+
+```
+docker run -d --name rag-qdrant -p 6333:6333 qdrant/qdrant:v1.20.3
+uv run fetch_model.py
+uv run ingest.py
+```
+
+Start the chatbot. It keeps this terminal:
+
+```
+uv run --env-file .env uvicorn app:app --port 8000
+```
+
+Ask, from a second terminal in the same folder; then stop the chatbot with Control-C in the first:
+
+```
+PORT=8000 ./ask.sh "How many days does a customer have to return a bike for a refund?"
+```
+
+Build the image, run the chatbot from it, ask again, and remove both containers:
+
+```
+docker build -t rag:0.1 .
+docker run -d --name rag-chatbot -p 8000:8000 --env-file .env -e QDRANT_URL=http://host.docker.internal:6333 rag:0.1
+PORT=8000 ./ask.sh "How many days does a customer have to return a bike for a refund?"
+docker rm -f rag-chatbot rag-qdrant
+```

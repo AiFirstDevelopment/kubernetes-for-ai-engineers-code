@@ -1,0 +1,8 @@
+$ docker run -d --name rag-qdrant -p 6333:6333 qdrant/qdrant:v1.20.3
+49449d4296dbeae6f53eacd068a74555dfa631335440f31f0eaea804e4d51d62
+$ uv run fetch_model.py
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+BAAI/bge-small-en-v1.5 is in models/
+$ uv run ingest.py
+18 chunks from 6 files in collection handbook at http://localhost:6333
+$

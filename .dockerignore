@@ -1,0 +1,9 @@
+.venv
+.git
+.env
+models
+runs
+tests
+check
+__pycache__
+.pytest_cache

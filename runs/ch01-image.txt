@@ -1,0 +1,5 @@
+$ docker image ls rag
+                                                            i Info →   U  In Use
+IMAGE     ID             DISK USAGE   CONTENT SIZE   EXTRA
+rag:0.1   74060ec2bdf9        725MB          201MB        
+$

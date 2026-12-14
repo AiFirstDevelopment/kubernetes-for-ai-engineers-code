@@ -1,0 +1,18 @@
+[project]
+name = "kubernetes-for-ai-engineers"
+version = "0.1.0"
+description = "A small RAG chatbot to deploy on Kubernetes, one chapter at a time"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "anthropic",
+    "fastapi",
+    "fastembed",
+    "qdrant-client",
+    "uvicorn",
+]
+
+[dependency-groups]
+dev = ["httpx", "pytest"]
+
+[tool.uv]
+package = false

@@ -1,0 +1,10 @@
+$ docker run -d --name rag-chatbot -p 8000:8000 --env-file .env -e QDRANT_URL=http://host.docker.internal:6335 rag:0.1
+5ecb474788f28850f1f60cf616eee3f4a36055203aa9fd1889d4fa30e239932c
+$ PORT=8000 ./ask.sh "How many days does a customer have to return a bike for a refund?"
+A customer has 4 days from the day of pickup to return a bike for a full refund of the rental fee.
+source: refunds.md
+version: 0.1
+$ docker rm -f rag-chatbot rag-qdrant
+rag-chatbot
+rag-qdrant
+$

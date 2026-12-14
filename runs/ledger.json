@@ -1,0 +1,31 @@
+{
+  "model": "claude-haiku-5-5",
+  "cap_usd": 5.0,
+  "runs": [
+    {
+      "run": "check",
+      "calls": 8,
+      "input_tokens": 2432,
+      "output_tokens": 640,
+      "cost_usd": 0.000563,
+      "note": "the check in check/RESULT.md: 2 calls read from the log (304 in, 77 and 82 out), 6 estimated at 304 in and 80 out"
+    },
+    {
+      "run": "ch01-ask-laptop",
+      "calls": 3,
+      "input_tokens": 912,
+      "output_tokens": 231,
+      "cost_usd": 0.000207,
+      "note": "from the chatbot's log, 304 in and 77 out a call; the screen was taken three times"
+    },
+    {
+      "run": "ch01-ask-container",
+      "calls": 1,
+      "input_tokens": 304,
+      "output_tokens": 80,
+      "cost_usd": 7e-05,
+      "note": "estimated: the container was removed with its log"
+    }
+  ],
+  "total_usd": 0.00084
+}

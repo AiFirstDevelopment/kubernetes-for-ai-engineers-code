@@ -1,0 +1,35 @@
+$ docker build -t rag:0.1 .
+[+] Building 26.7s (16/16) FINISHED                        docker:desktop-linux
+ => [internal] load build definition from Dockerfile                       0.0s
+ => => transferring dockerfile: 562B                                       0.0s
+ => [internal] load metadata for docker.io/library/python:3.12-slim        0.6s
+ => [internal] load metadata for ghcr.io/astral-sh/uv:0.13.9               0.6s
+ => [auth] library/python:pull token for registry-1.docker.io              0.0s
+ => [internal] load .dockerignore                                          0.0s
+ => => transferring context: 106B                                          0.0s
+ => FROM ghcr.io/astral-sh/uv:0.13.9@sha256:d3b601f0c7b118bc1753febf7c41c  0.0s
+ => => resolve ghcr.io/astral-sh/uv:0.13.9@sha256:d3b601f0c7b118bc1753feb  0.0s
+ => [stage-0 1/8] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805  0.0s
+ => => resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5  0.0s
+ => [internal] load build context                                          0.0s
+ => => transferring context: 107.45kB                                      0.0s
+ => CACHED [stage-0 2/8] COPY --from=ghcr.io/astral-sh/uv:0.13.9 /uv /bin  0.0s
+ => CACHED [stage-0 3/8] WORKDIR /app                                      0.0s
+ => CACHED [stage-0 4/8] COPY pyproject.toml uv.lock ./                    0.0s
+ => CACHED [stage-0 5/8] RUN uv sync --frozen --no-dev                     0.0s
+ => [stage-0 6/8] COPY fetch_model.py ingest.py app.py ./                  0.0s
+ => [stage-0 7/8] RUN python fetch_model.py                               21.7s
+ => [stage-0 8/8] COPY docs docs                                           0.0s 
+ => exporting to image                                                     4.2s 
+ => => exporting layers                                                    2.0s 
+ => => exporting manifest sha256:829fdd1b15741c5235109e234fc4b0ba1f80066e  0.0s
+ => => exporting config sha256:5b003fcc96c4555f0af7760cbc8c6dc2764156aa41  0.0s
+ => => exporting attestation manifest sha256:70e00bb1c67b4c57ed3b1ca04303  0.0s
+ => => exporting manifest list sha256:1e7939fa9edf5d35e3c40bab44a6b9c56ad  0.0s
+ => => naming to docker.io/library/rag:0.1                                 0.0s
+ => => unpacking to docker.io/library/rag:0.1                              2.2s
+$ docker image ls rag
+                                                            i Info →   U  In Use
+IMAGE     ID             DISK USAGE   CONTENT SIZE   EXTRA
+rag:0.1   1e7939fa9edf        725MB          201MB        
+$
