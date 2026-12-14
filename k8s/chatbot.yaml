@@ -17,3 +17,8 @@ spec:
           image: rag:0.1
           ports:
             - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: chatbot-config
+            - secretRef:
+                name: chatbot-secret

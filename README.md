@@ -102,3 +102,18 @@ At this tag the Pods crash, on purpose: nothing has given them the API key. `STA
 kubectl logs deployment/chatbot
 kubectl describe pods -l app=chatbot
 ```
+
+## Chapter 4: configuration and Secrets
+
+Give the Pods their settings, a ConfigMap, and the API key, a Secret made from `.env`; then apply the Deployment
+again, which now reads both:
+
+```
+kubectl apply -f k8s/config.yaml
+kubectl create secret generic chatbot-secret --from-env-file=.env
+kubectl apply -f k8s/chatbot.yaml
+kubectl rollout status deployment/chatbot
+kubectl get pods
+```
+
+Both Pods are `Running`.

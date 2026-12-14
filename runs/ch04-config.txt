@@ -1,0 +1,13 @@
+$ kubectl apply -f k8s/config.yaml
+configmap/chatbot-config created
+$ kubectl create secret generic chatbot-secret --from-env-file=.env
+secret/chatbot-secret created
+$ kubectl apply -f k8s/chatbot.yaml
+deployment.apps/chatbot configured
+$ kubectl rollout status deployment/chatbot
+deployment "chatbot" successfully rolled out
+$ kubectl get pods
+NAME                      READY   STATUS    RESTARTS   AGE
+chatbot-c8b8784c5-8mwz4   1/1     Running   0          10s
+chatbot-c8b8784c5-kk2px   1/1     Running   0          9s
+$

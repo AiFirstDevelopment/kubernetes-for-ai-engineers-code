@@ -1,0 +1,19 @@
+$ kubectl create secret generic demo --from-literal=password=tailwind
+secret/demo created
+$ kubectl get secret demo -o yaml
+apiVersion: v1
+data:
+  password: dGFpbHdpbmQ=
+kind: Secret
+metadata:
+  creationTimestamp: "2026-12-14T22:24:14Z"
+  name: demo
+  namespace: rag
+  resourceVersion: "1768"
+  uid: a3b5819f-46fa-497c-8977-dcd4736cb1f9
+type: Opaque
+$ echo dGFpbHdpbmQ= | base64 --decode && echo
+tailwind
+$ kubectl delete secret demo
+secret "demo" deleted from rag namespace
+$
