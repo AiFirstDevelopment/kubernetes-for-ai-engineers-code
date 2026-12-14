@@ -41,7 +41,15 @@
       "output_tokens": 86,
       "cost_usd": 7.3e-05,
       "note": "from the chatbot's log"
+    },
+    {
+      "run": "ch08-rollout",
+      "calls": 2,
+      "input_tokens": 608,
+      "output_tokens": 160,
+      "cost_usd": 0.000141,
+      "note": "the screens ch08-rollout and ch08-undo; estimated at 304 in and 80 out a call: the rollouts replaced the Pods and their logs"
     }
   ],
-  "total_usd": 0.001054
+  "total_usd": 0.001195
 }

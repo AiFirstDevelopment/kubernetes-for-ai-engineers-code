@@ -1,0 +1,20 @@
+$ ./healthz-loop.sh 60 &
+[1] 84907
+$ kubectl set image deployment/chatbot chatbot=rag:0.2
+deployment.apps/chatbot image updated
+$ kubectl rollout status deployment/chatbot
+Waiting for deployment "chatbot" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "chatbot" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "chatbot" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "chatbot" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "chatbot" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "chatbot" rollout to finish: 1 old replicas are pending termination...
+deployment "chatbot" successfully rolled out
+$ wait
+healthz: 247 answered, 0 failed, in 60 seconds
+[1]  + done       ./healthz-loop.sh 60
+$ ./ask.sh "How many days does a customer have to return a bike for a refund?"
+A customer has 4 days from the day of pickup to return a bike for a full refund of the rental fee.
+source: refunds.md
+version: 0.2
+$

@@ -179,3 +179,38 @@ after 4 minutes):
 ./load.sh 90 &
 kubectl get hpa chatbot --watch --request-timeout=240s
 ```
+
+## Chapter 8: rolling out a change
+
+Apply the Deployment again: each container now waits 5 seconds before stopping (`preStop`), so the container goes on answering
+while the cluster stops sending it requests.
+
+```
+kubectl apply -f k8s/chatbot.yaml
+kubectl rollout status deployment/chatbot
+```
+
+Build version 0.2 of the image and put it on the nodes:
+
+```
+docker build -q -t rag:0.2 --build-arg VERSION=0.2 .
+kind load docker-image rag:0.2 --name rag
+```
+
+Roll it out while a loop asks `/healthz` five times a second for a minute; `wait` returns when the loop has counted
+its answers. Then ask: the reply's `version` is 0.2.
+
+```
+./healthz-loop.sh 60 &
+kubectl set image deployment/chatbot chatbot=rag:0.2
+kubectl rollout status deployment/chatbot
+wait
+./ask.sh "How many days does a customer have to return a bike for a refund?"
+```
+
+Go back to 0.1:
+
+```
+kubectl rollout undo deployment/chatbot
+kubectl rollout status deployment/chatbot
+```

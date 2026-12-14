@@ -28,6 +28,10 @@ spec:
               path: /healthz
               port: 8000
             periodSeconds: 5
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 5
           livenessProbe:
             httpGet:
               path: /healthz
