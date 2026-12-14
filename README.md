@@ -24,7 +24,9 @@ Written and tested on a Mac with Apple silicon.
 
 ## Run it yourself
 
-From a clean clone to the chatbot answering in the cluster, about five minutes:
+From a clean clone to the chatbot answering in the cluster, about two minutes once Docker has the base images; the
+first build and the first cluster download about 1.5 GB and take longer. What each step printed when the book was
+written is in `runs/ch09-1-build.txt` to `runs/ch09-7-delete.txt`.
 
 ```
 git clone https://github.com/AiFirstDevelopment/kubernetes-for-ai-engineers-code.git
@@ -48,7 +50,8 @@ kubectl apply -f k8s/config.yaml
 kubectl create secret generic chatbot-secret --from-env-file=.env
 ```
 
-Qdrant, then the Job that fills it:
+Qdrant, then the Job that fills it (`kubectl wait` gives up after 30 seconds; on a slow first run, add
+`--timeout=120s`):
 
 ```
 kubectl apply -f k8s/qdrant.yaml
@@ -86,7 +89,9 @@ docker image rm rag:0.1
 
 ## One chapter at a time
 
-Each chapter of the book has a git tag; `git checkout ch03` gives that chapter's working state. What every command
+Each chapter of the book has a git tag, and each section below runs at its chapter's tag: `git checkout ch03` gives
+chapter 3's working state (and that tag's README), `git checkout main` comes back. The sections follow each other on
+one cluster, from chapter 2's to chapter 9's `kind delete cluster`. What every command
 printed when the book was written is in [runs/](runs/), one file per screen in the book, and the cost of the calls to
 Claude is in [runs/ledger.json](runs/ledger.json).
 
@@ -94,7 +99,9 @@ Claude is in [runs/ledger.json](runs/ledger.json).
 
 ## Chapter 1: the chatbot and its image
 
-Start Qdrant, download the embedding model (64 MB, once) and ingest the six files:
+Start Qdrant on its standard port, 6333, download the embedding model (64 MB, once) and ingest the six files. If
+another program already holds port 6333, stop it first: `ingest.py` and `app.py` look for Qdrant at
+`http://localhost:6333`.
 
 ```
 docker run -d --name rag-qdrant -p 6333:6333 qdrant/qdrant:v1.20.3
@@ -133,7 +140,7 @@ kind create cluster --config kind.yaml
 kubectl get nodes
 ```
 
-Put the image on the nodes, create the `rag` namespace, and make it the namespace of every later command:
+Put the image built in chapter 1 on the nodes (`docker build -t rag:0.1 .` if it is not in Docker), create the `rag` namespace, and make it the namespace of every later command:
 
 ```
 kind load docker-image rag:0.1 --name rag
@@ -219,6 +226,8 @@ kubectl -n kube-system rollout status deployment/metrics-server
 kubectl top pods
 ```
 
+If `kubectl top pods` says the metrics are not available yet, run it again a minute later.
+
 Apply the Deployment again, now with probes, requests and limits, and the autoscaler that owns its replica count:
 
 ```
@@ -228,7 +237,7 @@ kubectl get hpa
 ```
 
 Put a load on `/search` for 90 seconds and watch the replicas go from 2 to 5 and back to 2 (the watch stops by itself
-after 4 minutes):
+after 4 minutes; if it stops before the count is back at 2, `kubectl get hpa` a minute later shows 2):
 
 ```
 ./load.sh 90 &
@@ -252,7 +261,7 @@ docker build -q -t rag:0.2 --build-arg VERSION=0.2 .
 kind load docker-image rag:0.2 --name rag
 ```
 
-Roll it out while a loop asks `/healthz` five times a second for a minute; `wait` returns when the loop has counted
+Roll it out while a loop asks `/healthz` about five times a second for a minute; `wait` returns when the loop has counted
 its answers. Then ask: the reply's `version` is 0.2.
 
 ```
@@ -263,7 +272,7 @@ wait
 ./ask.sh "How many days does a customer have to return a bike for a refund?"
 ```
 
-Go back to 0.1:
+Go back to 0.1 (kubectl warns that the Deployment was managed with `kubectl apply`; the rollback still runs):
 
 ```
 kubectl rollout undo deployment/chatbot
@@ -272,10 +281,13 @@ kubectl rollout status deployment/chatbot
 
 ## Chapter 9: run it yourself
 
-The commands under "Run it yourself" above, in order, from a clean clone; then:
+The commands under "Run it yourself" above, in order, from a clean clone; then delete the cluster and the images:
 
 ```
 kind delete cluster --name rag
+docker image rm rag:0.1
 ```
+
+After chapter 8, `docker image rm rag:0.2` removes the second version too.
 
 `runs/ch09-*.txt` is that run, from the image build to the deleted cluster.
