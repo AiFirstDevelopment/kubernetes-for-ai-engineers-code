@@ -153,3 +153,29 @@ Ask the chatbot in the cluster:
 ```
 
 To ingest again, delete the Job and apply it again: `kubectl delete job ingest`.
+
+## Chapter 7: health and scale
+
+Install metrics-server, which reports each Pod's CPU and memory, and wait about a minute for the first numbers:
+
+```
+kubectl apply -f k8s/metrics-server.yaml
+kubectl -n kube-system rollout status deployment/metrics-server
+kubectl top pods
+```
+
+Apply the Deployment again, now with probes, requests and limits, and the autoscaler that owns its replica count:
+
+```
+kubectl apply -f k8s/chatbot.yaml -f k8s/chatbot-hpa.yaml
+kubectl rollout status deployment/chatbot
+kubectl get hpa
+```
+
+Put a load on `/search` for 90 seconds and watch the replicas go from 2 to 5 and back to 2 (the watch stops by itself
+after 4 minutes):
+
+```
+./load.sh 90 &
+kubectl get hpa chatbot --watch --request-timeout=240s
+```

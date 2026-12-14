@@ -1,0 +1,19 @@
+$ kubectl apply -f k8s/metrics-server.yaml
+serviceaccount/metrics-server created
+clusterrole.rbac.authorization.k8s.io/system:aggregated-metrics-reader created
+clusterrole.rbac.authorization.k8s.io/system:metrics-server created
+rolebinding.rbac.authorization.k8s.io/metrics-server-auth-reader created
+clusterrolebinding.rbac.authorization.k8s.io/metrics-server:system:auth-delegator created
+clusterrolebinding.rbac.authorization.k8s.io/system:metrics-server created
+service/metrics-server created
+deployment.apps/metrics-server created
+apiservice.apiregistration.k8s.io/v1beta1.metrics.k8s.io created
+$ kubectl -n kube-system rollout status deployment/metrics-server
+Waiting for deployment "metrics-server" rollout to finish: 0 of 1 updated replicas are available...
+deployment "metrics-server" successfully rolled out
+$ kubectl top pods
+NAME                      CPU(cores)   MEMORY(bytes)   
+chatbot-c8b8784c5-8mwz4   3m           245Mi           
+chatbot-c8b8784c5-kk2px   3m           258Mi           
+qdrant-0                  3m           355Mi           
+$

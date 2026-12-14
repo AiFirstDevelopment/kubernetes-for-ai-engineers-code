@@ -1,0 +1,30 @@
+$ ./load.sh 90 &
+[1] 29275
+$ kubectl get hpa chatbot --watch --request-timeout=240s
+NAME      REFERENCE            TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+chatbot   Deployment/chatbot   cpu: 1%/50%   2         5         2          67s
+chatbot   Deployment/chatbot   cpu: 144%/50%   2         5         2          90s
+chatbot   Deployment/chatbot   cpu: 181%/50%   2         5         5          105s
+chatbot   Deployment/chatbot   cpu: 147%/50%   2         5         5          2m
+chatbot   Deployment/chatbot   cpu: 155%/50%   2         5         5          2m15s
+chatbot   Deployment/chatbot   cpu: 146%/50%   2         5         5          2m30s
+load finished after 90 seconds
+[1]  + done       ./load.sh 90
+chatbot   Deployment/chatbot   cpu: 97%/50%    2         5         5          2m45s
+chatbot   Deployment/chatbot   cpu: 40%/50%    2         5         5          3m
+chatbot   Deployment/chatbot   cpu: 1%/50%     2         5         5          3m15s
+chatbot   Deployment/chatbot   cpu: 1%/50%     2         5         5          3m45s
+chatbot   Deployment/chatbot   cpu: 1%/50%     2         5         4          4m
+chatbot   Deployment/chatbot   cpu: 1%/50%     2         5         2          4m15s
+chatbot   Deployment/chatbot   cpu: 1%/50%     2         5         2          4m30s
+$ kubectl get pods
+NAME                       READY   STATUS      RESTARTS   AGE
+chatbot-7c9489dbf5-9l98d   1/1     Running     0          5m7s
+chatbot-7c9489dbf5-flqsw   1/1     Running     0          5m7s
+ingest-57sfv               0/1     Completed   0          7m12s
+qdrant-0                   1/1     Running     0          7m2s
+$ ./ask.sh "How many days does a customer have to return a bike for a refund?"
+A customer has 4 days from the day of pickup to return a bike for a full refund of the rental fee.
+source: refunds.md
+version: 0.1
+$
