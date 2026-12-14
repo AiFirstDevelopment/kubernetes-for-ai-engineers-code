@@ -1,0 +1,4 @@
+$ kubectl logs deployment/chatbot
+Found 2 pods, using pod/chatbot-f9cbd56fd-cpvx5
+ANTHROPIC_API_KEY is not set; the chatbot cannot start.
+$

@@ -85,3 +85,20 @@ kind load docker-image rag:0.1 --name rag
 kubectl apply -f k8s/namespace.yaml
 kubectl config set-context --current --namespace=rag
 ```
+
+## Chapter 3: Pods and Deployments
+
+Deploy the chatbot, two replicas:
+
+```
+kubectl apply -f k8s/chatbot.yaml
+kubectl get pods
+```
+
+At this tag the Pods crash, on purpose: nothing has given them the API key. `STATUS` shows `Error`, then
+`CrashLoopBackOff`. The reason is in the log:
+
+```
+kubectl logs deployment/chatbot
+kubectl describe pods -l app=chatbot
+```

@@ -1,0 +1,13 @@
+$ kubectl apply -f k8s/chatbot.yaml
+deployment.apps/chatbot created
+$ kubectl get deployments,replicasets,pods
+NAME                      READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/chatbot   0/2     2            0           41s
+
+NAME                                DESIRED   CURRENT   READY   AGE
+replicaset.apps/chatbot-f9cbd56fd   2         2         0       41s
+
+NAME                          READY   STATUS   RESTARTS      AGE
+pod/chatbot-f9cbd56fd-cpvx5   0/1     Error    2 (34s ago)   41s
+pod/chatbot-f9cbd56fd-jhh55   0/1     Error    2 (33s ago)   41s
+$

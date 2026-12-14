@@ -1,0 +1,14 @@
+$ kubectl get pods
+NAME                      READY   STATUS             RESTARTS        AGE
+chatbot-f9cbd56fd-cpvx5   0/1     CrashLoopBackOff   5 (2m9s ago)    5m34s
+chatbot-f9cbd56fd-jhh55   0/1     CrashLoopBackOff   5 (2m25s ago)   5m34s
+$ kubectl describe pods -l app=chatbot | grep -A 7 "State:" | head -n 8
+    State:          Waiting
+      Reason:       CrashLoopBackOff
+    Last State:     Terminated
+      Reason:       Error
+      Exit Code:    1
+      Started:      Mon, 14 Dec 2026 17:20:34 -0500
+      Finished:     Mon, 14 Dec 2026 17:20:36 -0500
+    Ready:          False
+$
