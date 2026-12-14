@@ -57,7 +57,23 @@
       "output_tokens": 162,
       "cost_usd": 0.000142,
       "note": "from the chatbot's log"
+    },
+    {
+      "run": "ch01-ask-laptop-v2",
+      "calls": 1,
+      "input_tokens": 304,
+      "output_tokens": 77,
+      "cost_usd": 6.9e-05,
+      "note": "from the chatbot's log; the chapter 1 retake on port 6333"
+    },
+    {
+      "run": "ch01-ask-container-v2",
+      "calls": 1,
+      "input_tokens": 304,
+      "output_tokens": 80,
+      "cost_usd": 7e-05,
+      "note": "estimated: the container was removed with its log; the chapter 1 retake on port 6333"
     }
   ],
-  "total_usd": 0.001337
+  "total_usd": 0.001476
 }
