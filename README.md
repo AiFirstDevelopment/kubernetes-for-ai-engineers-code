@@ -67,3 +67,21 @@ docker run -d --name rag-chatbot -p 8000:8000 --env-file .env -e QDRANT_URL=http
 PORT=8000 ./ask.sh "How many days does a customer have to return a bike for a refund?"
 docker rm -f rag-chatbot rag-qdrant
 ```
+
+## Chapter 2: a cluster
+
+Create the cluster, three nodes that are three Docker containers, and wait until `kubectl get nodes` shows all three
+`Ready` (about 20 seconds):
+
+```
+kind create cluster --config kind.yaml
+kubectl get nodes
+```
+
+Put the image on the nodes, create the `rag` namespace, and make it the namespace of every later command:
+
+```
+kind load docker-image rag:0.1 --name rag
+kubectl apply -f k8s/namespace.yaml
+kubectl config set-context --current --namespace=rag
+```

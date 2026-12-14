@@ -1,0 +1,13 @@
+$ kubectl apply -f k8s/namespace.yaml
+namespace/rag created
+$ kubectl config set-context --current --namespace=rag
+Context "kind-rag" modified.
+$ kubectl get namespaces
+NAME                 STATUS   AGE
+default              Active   51s
+kube-node-lease      Active   51s
+kube-public          Active   51s
+kube-system          Active   51s
+local-path-storage   Active   47s
+rag                  Active   1s
+$
