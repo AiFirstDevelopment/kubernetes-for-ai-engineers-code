@@ -1,0 +1,4 @@
+$ kubectl get service chatbot
+NAME      TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
+chatbot   NodePort   10.96.156.45   <none>        80:30080/TCP   70s
+$

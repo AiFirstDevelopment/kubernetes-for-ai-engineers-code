@@ -1,0 +1,5 @@
+$ ./ask.sh "How many days does a customer have to return a bike for a refund?"
+A customer has 4 days from the day of pickup to return a bike for a full refund of the rental fee.
+source: refunds.md
+version: 0.1
+$

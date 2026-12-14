@@ -1,0 +1,7 @@
+$ kubectl get pods -o custom-columns=POD:.metadata.name,STATUS:.status.phase,NODE:.spec.nodeName
+POD                        STATUS      NODE
+chatbot-84d4575c46-s97pl   Running     rag-worker2
+chatbot-84d4575c46-zvfcm   Running     rag-worker
+ingest-zbgmq               Succeeded   rag-worker2
+qdrant-0                   Running     rag-worker
+$

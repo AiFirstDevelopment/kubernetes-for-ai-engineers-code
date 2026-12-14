@@ -1,0 +1,6 @@
+$ kubectl get job ingest
+NAME     STATUS     COMPLETIONS   DURATION   AGE
+ingest   Complete   1/1           5s         64s
+$ kubectl logs job/ingest
+18 chunks from 6 files in collection handbook at http://qdrant:6333
+$

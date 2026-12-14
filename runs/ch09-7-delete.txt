@@ -1,0 +1,7 @@
+$ kind delete cluster --name rag
+Deleting cluster "rag" ...
+Deleted nodes: ["rag-control-plane" "rag-worker2" "rag-worker"]
+$ docker image rm rag:0.1
+Untagged: rag:0.1
+Deleted: sha256:a68e1c426c1f4d6527e357add33763cecbdda58388bcecbcb64db79d9a2ad2d7
+$

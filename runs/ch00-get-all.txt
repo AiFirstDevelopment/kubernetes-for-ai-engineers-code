@@ -1,0 +1,26 @@
+$ kubectl get all
+NAME                           READY   STATUS      RESTARTS   AGE
+pod/chatbot-84d4575c46-bwswm   1/1     Running     0          98s
+pod/chatbot-84d4575c46-lcfgs   1/1     Running     0          98s
+pod/ingest-tzp75               0/1     Completed   0          108s
+pod/qdrant-0                   1/1     Running     0          119s
+
+NAME              TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
+service/chatbot   NodePort    10.96.156.45   <none>        80:30080/TCP   98s
+service/qdrant    ClusterIP   None           <none>        6333/TCP       119s
+
+NAME                      READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/chatbot   2/2     2            2           98s
+
+NAME                                 DESIRED   CURRENT   READY   AGE
+replicaset.apps/chatbot-84d4575c46   2         2         2       98s
+
+NAME                      READY   AGE
+statefulset.apps/qdrant   1/1     119s
+
+NAME                                          REFERENCE            TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/chatbot   Deployment/chatbot   cpu: 1%/50%   2         5         2          98s
+
+NAME               STATUS     COMPLETIONS   DURATION   AGE
+job.batch/ingest   Complete   1/1           5s         108s
+$

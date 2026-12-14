@@ -1,0 +1,20 @@
+$ kind create cluster --config kind.yaml
+Creating cluster "rag" ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ ✓ Preparing nodes 📦 📦 📦  
+ ✓ Writing configuration 📜 
+ ✓ Starting control-plane 🕹️ 
+ ✓ Installing CNI 🔌 
+ ✓ Installing StorageClass 💾 
+ ✓ Joining worker nodes 🚜 
+Set kubectl context to "kind-rag"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-rag
+
+Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂
+$ kind load docker-image rag:0.1 --name rag
+Image: "rag:0.1" with ID "sha256:a68e1c426c1f4d6527e357add33763cecbdda58388bcecbcb64db79d9a2ad2d7" not yet present on node "rag-control-plane", loading...
+Image: "rag:0.1" with ID "sha256:a68e1c426c1f4d6527e357add33763cecbdda58388bcecbcb64db79d9a2ad2d7" not yet present on node "rag-worker2", loading...
+Image: "rag:0.1" with ID "sha256:a68e1c426c1f4d6527e357add33763cecbdda58388bcecbcb64db79d9a2ad2d7" not yet present on node "rag-worker", loading...
+$

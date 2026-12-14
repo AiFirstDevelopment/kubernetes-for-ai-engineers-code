@@ -1,0 +1,13 @@
+$ kubectl get all -o name
+pod/chatbot-84d4575c46-2kzcw
+pod/chatbot-84d4575c46-c8rpr
+pod/ingest-9wqs2
+pod/qdrant-0
+service/chatbot
+service/qdrant
+deployment.apps/chatbot
+replicaset.apps/chatbot-84d4575c46
+statefulset.apps/qdrant
+horizontalpodautoscaler.autoscaling/chatbot
+job.batch/ingest
+$

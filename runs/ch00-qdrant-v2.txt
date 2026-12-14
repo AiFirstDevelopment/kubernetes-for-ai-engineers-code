@@ -1,0 +1,7 @@
+$ kubectl get statefulset qdrant
+NAME     READY   AGE
+qdrant   1/1     88s
+$ kubectl get pvc -o custom-columns=NAME:.metadata.name,STATUS:.status.phase,CAPACITY:.status.capacity.storage,STORAGECLASS:.spec.storageClassName
+NAME               STATUS   CAPACITY   STORAGECLASS
+storage-qdrant-0   Bound    1Gi        standard
+$

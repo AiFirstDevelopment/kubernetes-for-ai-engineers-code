@@ -1,0 +1,6 @@
+$ kubectl get nodes
+NAME                STATUS   ROLES           AGE     VERSION
+rag-control-plane   Ready    control-plane   2m12s   v1.37.0
+rag-worker          Ready    <none>          2m2s    v1.37.0
+rag-worker2         Ready    <none>          2m2s    v1.37.0
+$

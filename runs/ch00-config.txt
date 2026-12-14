@@ -1,0 +1,7 @@
+$ kubectl get configmap chatbot-config
+NAME             DATA   AGE
+chatbot-config   2      102s
+$ kubectl get secret chatbot-secret
+NAME             TYPE     DATA   AGE
+chatbot-secret   Opaque   1      102s
+$

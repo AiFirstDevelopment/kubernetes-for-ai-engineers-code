@@ -1,0 +1,9 @@
+$ kubectl apply -f k8s/namespace.yaml
+namespace/rag created
+$ kubectl config set-context --current --namespace=rag
+Context "kind-rag" modified.
+$ kubectl apply -f k8s/config.yaml
+configmap/chatbot-config created
+$ kubectl create secret generic chatbot-secret --from-env-file=.env
+secret/chatbot-secret created
+$

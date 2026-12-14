@@ -1,0 +1,7 @@
+$ kubectl get pods -o wide
+NAME                       READY   STATUS      RESTARTS   AGE   IP           NODE          NOMINATED NODE   READINESS GATES
+chatbot-84d4575c46-bwswm   1/1     Running     0          65s   10.244.3.4   rag-worker2   <none>           <none>
+chatbot-84d4575c46-lcfgs   1/1     Running     0          65s   10.244.1.4   rag-worker    <none>           <none>
+ingest-tzp75               0/1     Completed   0          75s   10.244.3.2   rag-worker2   <none>           <none>
+qdrant-0                   1/1     Running     0          86s   10.244.1.3   rag-worker    <none>           <none>
+$

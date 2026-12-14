@@ -1,0 +1,10 @@
+$ kind version
+kind v0.33.0 go1.27.0 darwin/arm64
+$ kubectl version --client
+Client Version: v1.36.1
+Kustomize Version: v5.8.1
+$ docker version --format "{{.Server.Version}}"
+29.10.1
+$ uv --version
+uv 0.13.9 (6b2d39dcc 2026-11-17 aarch64-apple-darwin)
+$
