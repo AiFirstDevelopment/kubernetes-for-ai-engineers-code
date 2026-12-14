@@ -1,0 +1,8 @@
+$ kubectl port-forward deployment/chatbot 8001:8000 > /dev/null &
+[1] 87948
+$ curl localhost:8001/healthz && echo
+{"status":"ok"}
+$ kill %1
+$ 
+[1]  + terminated  kubectl port-forward deployment/chatbot 8001:8000 > /dev/null
+$

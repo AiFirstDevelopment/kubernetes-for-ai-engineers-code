@@ -26,7 +26,7 @@ mkdir -p "$REPO/runs" "$PICS"
 CMDS="$(mktemp -t shot-cmds)"
 printf '%s\n' "$@" > "$CMDS"
 
-WID="$(osascript - "$REPO" "$CMDS" "$COLS" "$FONT" "$REPO/runs/$NAME.txt" <<'OSA'
+WID="$(osascript - "$REPO" "$CMDS" "$COLS" "$FONT" "$REPO/runs/$NAME.txt" "${WAIT_MAX:-0}" <<'OSA'
 on used(shown, cols)
   -- the number of rows in use on the screen: a line longer than the window wraps
   set n to 0
@@ -43,12 +43,21 @@ on used(shown, cols)
   return n
 end used
 
+on atPrompt(shown)
+  set lastLine to ""
+  repeat with ln in paragraphs of shown
+    if (ln as text) is not "" then set lastLine to (ln as text)
+  end repeat
+  return lastLine is "$" or lastLine is "$ "
+end atPrompt
+
 on run argv
   set repo to item 1 of argv
   set cmdFile to item 2 of argv
   set cols to (item 3 of argv) as integer
   set fontSize to (item 4 of argv) as integer
   set outFile to item 5 of argv
+  set waitMax to (item 6 of argv) as number
   set cmds to paragraphs of (read POSIX file cmdFile as «class utf8»)
   tell application "Terminal"
     set t to do script "cd " & quoted form of repo & " && PROMPT='$ ' RPROMPT='' && unsetopt PROMPT_SP && clear && printf '\\e[3J'"
@@ -69,8 +78,12 @@ on run argv
       else if (c as text) is not "" then
         do script (c as text) in t
         delay 1
-        repeat while busy of t
+        -- the command has returned when the last line on the screen is the bare prompt
+        -- (WAIT_MAX seconds at most, for a screen where a background job writes after the prompt)
+        set waited to 0
+        repeat until my atPrompt(history of t) or (waitMax > 0 and waited ≥ waitMax)
           delay 0.5
+          set waited to waited + 0.5
         end repeat
       end if
     end repeat

@@ -117,3 +117,14 @@ kubectl get pods
 ```
 
 Both Pods are `Running`.
+
+## Chapter 5: Services
+
+Give the chatbot an address, a Service, and ask for its health from the laptop:
+
+```
+kubectl apply -f k8s/chatbot-service.yaml
+curl localhost:8080/healthz
+```
+
+`{"status":"ok"}` comes back through port 8080 of the laptop, which `kind.yaml` maps to the Service's port on a node.

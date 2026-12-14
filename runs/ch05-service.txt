@@ -1,0 +1,8 @@
+$ kubectl apply -f k8s/chatbot-service.yaml
+service/chatbot created
+$ kubectl get service chatbot
+NAME      TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+chatbot   NodePort   10.96.206.186   <none>        80:30080/TCP   1s
+$ curl localhost:8080/healthz && echo
+{"status":"ok"}
+$

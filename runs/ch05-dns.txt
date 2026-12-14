@@ -1,0 +1,3 @@
+$ kubectl run curl --rm -i --quiet --restart=Never --image=curlimages/curl:8.24.0 -- -s -w '\n' http://chatbot.rag.svc.cluster.local/healthz
+{"status":"ok"}
+$
