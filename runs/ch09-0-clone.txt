@@ -1,0 +1,21 @@
+$ cd "$(mktemp -d)"
+$ git clone https://github.com/AiFirstDevelopment/kubernetes-for-ai-engineers-code.git
+Cloning into 'kubernetes-for-ai-engineers-code'...
+remote: Enumerating objects: 178, done.
+remote: Counting objects: 100% (178/178), done.
+remote: Compressing objects: 100% (114/114), done.
+remote: Total 178 (delta 60), reused 178 (delta 60), pack-reused 0 (from 0)
+Receiving objects: 100% (178/178), 74.28 KiB | 655.00 KiB/s, done.
+Resolving deltas: 100% (60/60), done.
+$ cd kubernetes-for-ai-engineers-code
+$ git tag
+ch01
+ch02
+ch03
+ch04
+ch05
+ch06
+ch07
+ch08
+ch09
+$
