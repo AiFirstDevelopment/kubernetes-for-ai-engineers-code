@@ -54,4 +54,5 @@ def test_startup_without_the_key_exits_non_zero():
         text=True,
     )
     assert run.returncode == 1
-    assert run.stderr.strip() == "ANTHROPIC_API_KEY is not set; the chatbot cannot start."
+    # A library may print its own warnings first (onnxruntime does on Linux); the chatbot's line is the last.
+    assert run.stderr.strip().splitlines()[-1] == "ANTHROPIC_API_KEY is not set; the chatbot cannot start."
